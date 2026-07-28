@@ -14,6 +14,7 @@ export interface ProjectSummary {
 
 export interface ReviewSummary {
   id: number
+  userId: number
   rating: number
   comment: string
   createdAt: string

@@ -188,6 +188,7 @@ export function toProjectSummary(row: ProjectWithStatsRow): ProjectSummary {
 export function toReviewSummary(row: ReviewWithUserRow): ReviewSummary {
   return {
     id: row.id,
+    userId: row.user_id,
     rating: row.rating,
     comment: row.comment,
     createdAt: row.created_at,

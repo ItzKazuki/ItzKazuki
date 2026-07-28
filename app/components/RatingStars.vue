@@ -1,8 +1,12 @@
 <script setup lang="ts">
-const props = defineProps<{
-  rating: number
-  reviewCount: number
-}>()
+const props = withDefaults(
+  defineProps<{
+    rating: number
+    reviewCount: number
+    hideLabel?: boolean
+  }>(),
+  { hideLabel: false }
+)
 
 const filledStars = computed(() => Math.round(props.rating))
 </script>
@@ -12,7 +16,7 @@ const filledStars = computed(() => Math.round(props.rating))
     <span class="stars" aria-hidden="true">
       <span v-for="n in 5" :key="n" class="star" :class="{ filled: n <= filledStars }">★</span>
     </span>
-    <span class="label">
+    <span v-if="!hideLabel" class="label">
       {{ reviewCount > 0 ? `${rating.toFixed(1)} (${reviewCount})` : 'Belum ada review' }}
     </span>
   </span>

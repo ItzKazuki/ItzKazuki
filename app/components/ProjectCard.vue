@@ -13,7 +13,7 @@ defineProps<{
       {{ project.title.slice(0, 1).toUpperCase() }}
     </div>
     <div class="body">
-      <h3 class="title">{{ project.title }}</h3>
+      <h3 class="title"><NuxtLink :to="`/projects/${project.slug}`">{{ project.title }}</NuxtLink></h3>
       <p class="description">{{ project.description }}</p>
       <RatingStars :rating="project.avgRating" :review-count="project.reviewCount" />
       <div class="links">
@@ -60,6 +60,14 @@ defineProps<{
 .title {
   margin: 0;
   font-size: 1.05rem;
+}
+
+.title a {
+  color: var(--color-text);
+}
+
+.title a:hover {
+  color: var(--color-accent);
 }
 
 .description {
