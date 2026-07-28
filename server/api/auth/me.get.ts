@@ -1,4 +1,6 @@
-export default defineApiHandler(async (event) => {
+import type { AuthUserSummary } from '#shared/types'
+
+export default defineApiHandler(async (event): Promise<{ user: AuthUserSummary | null }> => {
   const user = await getCurrentUser(event)
   if (!user) return { user: null }
 

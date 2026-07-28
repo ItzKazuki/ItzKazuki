@@ -1,0 +1,41 @@
+<script setup lang="ts">
+const props = defineProps<{
+  rating: number
+  reviewCount: number
+}>()
+
+const filledStars = computed(() => Math.round(props.rating))
+</script>
+
+<template>
+  <span class="rating">
+    <span class="stars" aria-hidden="true">
+      <span v-for="n in 5" :key="n" class="star" :class="{ filled: n <= filledStars }">★</span>
+    </span>
+    <span class="label">
+      {{ reviewCount > 0 ? `${rating.toFixed(1)} (${reviewCount})` : 'Belum ada review' }}
+    </span>
+  </span>
+</template>
+
+<style scoped>
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.stars {
+  display: inline-flex;
+}
+
+.star {
+  color: var(--color-border);
+}
+
+.star.filled {
+  color: var(--color-star);
+}
+</style>
