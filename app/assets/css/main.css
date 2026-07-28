@@ -50,27 +50,31 @@
   --font-weight-heading: var(--heading-font-weight);
 }
 
-body {
-  @apply bg-background text-foreground font-base;
-  font-family: 'DM Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.5;
+@layer base {
+  body {
+    @apply bg-background text-foreground font-base;
+    font-family: 'DM Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+
+  a {
+    @apply text-main no-underline hover:underline;
+  }
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  @apply font-heading;
-}
-
-a {
-  @apply text-main no-underline hover:underline;
-}
-
-.btn-neo {
-  @apply inline-flex items-center justify-center gap-2 rounded-base border-2 border-border font-base shadow-shadow transition-all;
-  @apply hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none;
-  @apply disabled:opacity-50 disabled:pointer-events-none;
+@layer components {
+  .btn-neo {
+    @apply inline-flex items-center justify-center gap-2 rounded-base border-2 border-border font-base shadow-shadow transition-all;
+    @apply hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none;
+    @apply disabled:opacity-50 disabled:pointer-events-none;
+  }
 }
