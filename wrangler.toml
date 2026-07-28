@@ -1,0 +1,39 @@
+#:schema node_modules/wrangler/config-schema.json
+# `main` and `[assets]` are generated automatically by nitro's cloudflare_module
+# preset into `.output/server/wrangler.json` at build time — don't set them here.
+name = "itzkazukilabs-backend"
+compatibility_date = "2025-07-15"
+compatibility_flags = ["nodejs_compat"]
+
+# Owner authorization — matched against the OAuth provider's numeric account id,
+# not username (usernames can change).
+[vars]
+GITHUB_OWNER_ID = "79141593"
+GITLAB_OWNER_ID = "9608314"
+
+# Database — create with:
+#   pnpm wrangler d1 create itzkazukilabs-db
+# then paste the returned database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "itzkazukilabs-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "server/database/migrations"
+
+# File storage for project images — create with:
+#   pnpm wrangler r2 bucket create itzkazukilabs-project-images
+[[r2_buckets]]
+binding = "PROJECT_IMAGES"
+bucket_name = "itzkazukilabs-project-images"
+
+# Session storage — create with:
+#   pnpm wrangler kv namespace create SESSIONS
+# then paste the returned id below.
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Secrets (GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, GITLAB_CLIENT_ID,
+# GITLAB_CLIENT_SECRET) are NOT set here.
+# Locally: put them in .dev.vars (gitignored).
+# In production: `pnpm wrangler secret put <NAME>`.
