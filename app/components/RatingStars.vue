@@ -12,14 +12,14 @@ const filledStars = computed(() => Math.round(props.rating))
 </script>
 
 <template>
-  <span class="inline-flex items-center gap-1.5 text-sm text-text-muted">
+  <span class="inline-flex items-center gap-1.5 text-sm font-bold text-text-muted">
     <span class="inline-flex" aria-hidden="true">
       <Icon
         v-for="n in 5"
         :key="n"
         :name="n <= filledStars ? 'mdi:star' : 'mdi:star-outline'"
         class="text-base"
-        :class="n <= filledStars ? 'text-star' : 'text-border'"
+        :class="n <= filledStars ? 'text-star' : 'text-black/25'"
       />
     </span>
     <span v-if="!hideLabel">

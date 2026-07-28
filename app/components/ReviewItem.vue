@@ -23,14 +23,14 @@ async function handleDelete() {
 </script>
 
 <template>
-  <li class="border-b border-border last:border-b-0 py-4">
+  <li class="border-2 border-border rounded-lg bg-surface shadow-brutal-sm p-4">
     <div class="flex items-center gap-2">
-      <img v-if="review.avatarUrl" :src="review.avatarUrl" :alt="review.username" class="w-6 h-6 rounded-full" />
-      <span class="font-semibold text-sm">{{ review.username }}</span>
+      <img v-if="review.avatarUrl" :src="review.avatarUrl" :alt="review.username" class="w-7 h-7 rounded-full border-2 border-border" />
+      <span class="font-black text-sm">{{ review.username }}</span>
       <RatingStars :rating="review.rating" :review-count="1" hide-label />
       <button
         v-if="canDelete"
-        class="inline-flex items-center gap-1 ml-auto bg-transparent border-none text-text-muted cursor-pointer text-xs hover:text-danger disabled:opacity-60"
+        class="inline-flex items-center gap-1 ml-auto bg-transparent border-none text-text-muted cursor-pointer text-xs font-bold hover:text-danger disabled:opacity-60"
         :disabled="deleting"
         @click="handleDelete"
       >

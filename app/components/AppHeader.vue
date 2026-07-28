@@ -15,8 +15,10 @@ async function logout() {
 </script>
 
 <template>
-  <header class="flex items-center justify-between px-6 py-4 border-b border-border">
-    <NuxtLink to="/" class="font-semibold text-text hover:text-accent hover:no-underline">ItzKazukiLabs Projects</NuxtLink>
+  <header class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-surface border-b-4 border-border">
+    <NuxtLink to="/" class="font-black text-xl uppercase tracking-tight text-text hover:text-accent hover:no-underline">
+      ItzKazukiLabs Projects
+    </NuxtLink>
 
     <div class="flex items-center gap-3">
       <template v-if="data?.user">
@@ -24,14 +26,14 @@ async function logout() {
           v-if="data.user.avatarUrl"
           :src="data.user.avatarUrl"
           :alt="data.user.username"
-          class="w-7 h-7 rounded-full"
+          class="w-8 h-8 rounded-full border-2 border-border"
         />
-        <span class="text-sm inline-flex items-center gap-1.5">
+        <span class="text-sm inline-flex items-center gap-1.5 font-bold">
           {{ data.user.username }}
-          <span v-if="data.user.isOwner" class="text-[0.7rem] px-1.5 py-0.5 rounded-full bg-accent text-[#041322] font-semibold">owner</span>
+          <span v-if="data.user.isOwner" class="text-[0.7rem] px-2 py-0.5 rounded-full bg-star border-2 border-border text-text font-black uppercase">owner</span>
         </span>
         <button
-          class="inline-flex items-center gap-1.5 border border-border bg-surface text-text px-3 py-1.5 rounded-md text-[0.85rem] cursor-pointer hover:border-accent hover:no-underline disabled:opacity-60 disabled:cursor-default"
+          class="btn-brutal bg-surface text-text px-3 py-1.5 text-sm"
           :disabled="loggingOut"
           @click="logout"
         >
@@ -40,14 +42,12 @@ async function logout() {
         </button>
       </template>
       <template v-else>
-        <a
-          class="inline-flex items-center gap-1.5 border border-border bg-surface text-text px-3 py-1.5 rounded-md text-[0.85rem] hover:border-accent hover:no-underline"
-          href="/api/auth/github"
-        ><Icon name="mdi:github" /> Login GitHub</a>
-        <a
-          class="inline-flex items-center gap-1.5 border border-border bg-surface text-text px-3 py-1.5 rounded-md text-[0.85rem] hover:border-accent hover:no-underline"
-          href="/api/auth/gitlab"
-        ><Icon name="mdi:gitlab" /> Login GitLab</a>
+        <a class="btn-brutal bg-surface text-text px-3 py-1.5 text-sm" href="/api/auth/github">
+          <Icon name="mdi:github" /> Login GitHub
+        </a>
+        <a class="btn-brutal bg-surface text-text px-3 py-1.5 text-sm" href="/api/auth/gitlab">
+          <Icon name="mdi:gitlab" /> Login GitLab
+        </a>
       </template>
     </div>
   </header>

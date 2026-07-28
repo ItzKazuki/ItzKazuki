@@ -1,14 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0d1117;
-  --color-surface: #161b22;
-  --color-border: #30363d;
-  --color-text: #e6edf3;
-  --color-text-muted: #8b949e;
-  --color-accent: #58a6ff;
-  --color-star: #f0b429;
-  --color-danger: #f85149;
+  --color-bg: #ffdd9c;
+  --color-surface: #ffffff;
+  --color-border: #000000;
+  --color-text: #1a1204;
+  --color-text-muted: #6b5030;
+  --color-accent: #fb6c00;
+  --color-star: #f9b637;
+  --color-danger: #e73f1e;
+  --color-cream: #ffdd9c;
+
+  --shadow-brutal-sm: 3px 3px 0 0 #000000;
+  --shadow-brutal: 5px 5px 0 0 #000000;
+  --shadow-brutal-lg: 8px 8px 0 0 #000000;
 }
 
 body {
@@ -19,4 +24,11 @@ body {
 
 a {
   @apply text-accent no-underline hover:underline;
+}
+
+.btn-brutal {
+  @apply inline-flex items-center gap-2 border-2 border-border rounded-md font-bold shadow-brutal transition-all;
+  @apply hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-brutal-sm;
+  @apply active:translate-x-1 active:translate-y-1 active:shadow-none;
+  @apply disabled:opacity-60 disabled:pointer-events-none;
 }
