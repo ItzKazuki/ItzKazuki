@@ -1,7 +1,7 @@
 import type { ProjectDetail } from '#shared/types'
 
 export default defineApiHandler(async (event): Promise<{ project: ProjectDetail }> => {
-  const slug = getRouterParam(event, 'slug')
+  const slug = getRouterParam(event, 'id')
   if (!slug) throw new ApiError(400, 'Missing project slug')
 
   const project = await getProjectBySlug(event, slug)

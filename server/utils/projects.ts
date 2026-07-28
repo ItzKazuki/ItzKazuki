@@ -1,7 +1,9 @@
 /// <reference types="@cloudflare/workers-types" />
 import type { H3Event } from 'h3'
 import type { ProjectDetail, ProjectSummary, ReviewSummary } from '#shared/types'
+import { ApiError } from './api-error'
 import { useDB } from './db'
+import { slugify } from './slug'
 
 export interface ProjectRow {
   id: number
@@ -49,6 +51,101 @@ export async function listProjects(event: H3Event): Promise<ProjectWithStatsRow[
 export async function getProjectBySlug(event: H3Event, slug: string): Promise<ProjectWithStatsRow | null> {
   const db = useDB(event)
   return db.prepare(`${PROJECT_STATS_SELECT} WHERE p.slug = ?1 GROUP BY p.id`).bind(slug).first<ProjectWithStatsRow>()
+}
+
+export async function getProjectWithStatsById(event: H3Event, id: number): Promise<ProjectWithStatsRow | null> {
+  const db = useDB(event)
+  return db.prepare(`${PROJECT_STATS_SELECT} WHERE p.id = ?1 GROUP BY p.id`).bind(id).first<ProjectWithStatsRow>()
+}
+
+export async function getProjectById(event: H3Event, id: number): Promise<ProjectRow | null> {
+  const db = useDB(event)
+  return db.prepare('SELECT * FROM projects WHERE id = ?1').bind(id).first<ProjectRow>()
+}
+
+/** Slugifies the title and appends `-2`, `-3`, ... on collision until unique. */
+export async function generateUniqueSlug(event: H3Event, title: string): Promise<string> {
+  const db = useDB(event)
+  const base = slugify(title)
+  let slug = base
+  let suffix = 2
+  while (await db.prepare('SELECT 1 FROM projects WHERE slug = ?1').bind(slug).first()) {
+    slug = `${base}-${suffix}`
+    suffix++
+  }
+  return slug
+}
+
+export interface CreateProjectInput {
+  title: string
+  slug: string
+  description: string
+  repoUrl: string | null
+  demoUrl: string | null
+}
+
+export async function createProject(event: H3Event, input: CreateProjectInput): Promise<ProjectRow> {
+  const db = useDB(event)
+  const project = await db
+    .prepare(
+      `INSERT INTO projects (title, slug, description, repo_url, demo_url)
+       VALUES (?1, ?2, ?3, ?4, ?5)
+       RETURNING *`
+    )
+    .bind(input.title, input.slug, input.description, input.repoUrl, input.demoUrl)
+    .first<ProjectRow>()
+
+  if (!project) throw new ApiError(500, 'Failed to create project')
+  return project
+}
+
+export interface UpdateProjectInput {
+  title?: string
+  description?: string
+  repoUrl?: string | null
+  demoUrl?: string | null
+}
+
+export async function updateProject(event: H3Event, id: number, input: UpdateProjectInput): Promise<ProjectRow | null> {
+  const db = useDB(event)
+
+  const setClauses: string[] = ['updated_at = CURRENT_TIMESTAMP']
+  const values: unknown[] = []
+  let paramIndex = 1
+
+  if (input.title !== undefined) {
+    setClauses.push(`title = ?${paramIndex}`)
+    values.push(input.title)
+    paramIndex++
+  }
+  if (input.description !== undefined) {
+    setClauses.push(`description = ?${paramIndex}`)
+    values.push(input.description)
+    paramIndex++
+  }
+  if (input.repoUrl !== undefined) {
+    setClauses.push(`repo_url = ?${paramIndex}`)
+    values.push(input.repoUrl)
+    paramIndex++
+  }
+  if (input.demoUrl !== undefined) {
+    setClauses.push(`demo_url = ?${paramIndex}`)
+    values.push(input.demoUrl)
+    paramIndex++
+  }
+
+  values.push(id)
+
+  return db
+    .prepare(`UPDATE projects SET ${setClauses.join(', ')} WHERE id = ?${paramIndex} RETURNING *`)
+    .bind(...values)
+    .first<ProjectRow>()
+}
+
+export async function deleteProject(event: H3Event, id: number): Promise<boolean> {
+  const db = useDB(event)
+  const result = await db.prepare('DELETE FROM projects WHERE id = ?1').bind(id).run()
+  return result.meta.changes > 0
 }
 
 export async function listReviewsForProject(event: H3Event, projectId: number): Promise<ReviewWithUserRow[]> {
