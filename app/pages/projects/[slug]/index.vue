@@ -46,7 +46,16 @@ useHead(() => ({
           class="w-full aspect-video object-cover rounded-base border-2 border-border shadow-shadow mb-6"
         />
 
-        <h1 class="mt-0 mb-2 text-3xl font-heading">{{ project.title }}</h1>
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <h1 class="mt-0 mb-2 text-3xl font-heading">{{ project.title }}</h1>
+          <NuxtLink
+            v-if="currentUser?.isOwner"
+            :to="`/projects/${project.slug}/edit`"
+            class="btn-neo bg-secondary-background text-foreground px-3 py-1.5 text-sm"
+          >
+            <Icon name="mdi:pencil" /> Edit
+          </NuxtLink>
+        </div>
         <RatingStars :rating="project.avgRating" :review-count="project.reviewCount" />
         <p class="text-foreground/70 whitespace-pre-wrap my-4">{{ project.description }}</p>
 

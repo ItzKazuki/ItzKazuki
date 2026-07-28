@@ -17,7 +17,7 @@ async function logout() {
 <template>
   <header class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-secondary-background border-b-4 border-border">
     <NuxtLink to="/" class="font-heading text-xl text-foreground hover:text-main hover:no-underline">
-      ItzKazukiLabs Projects
+      ItzKazuki
     </NuxtLink>
 
     <div class="flex items-center gap-3">
