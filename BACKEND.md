@@ -91,6 +91,11 @@ By default images are served through the Worker above, which works with zero ext
 2. Once connected, an object stored under key `foo.jpg` is reachable at `https://images.kazuki-labs.cloud/foo.jpg` directly from Cloudflare's CDN, bypassing the Worker entirely.
 3. If you switch to this, update `toProjectSummary` in [`server/utils/projects.ts`](server/utils/projects.ts) to build `imageUrl` from that domain instead of `/api/images/:key`, and the `/api/images/:key` route can be removed.
 
+## Review endpoints
+
+- `POST /api/projects/:id/reviews` — any logged-in user (not owner-only). Body: `{ rating: 1-5, comment }`. One review per (project, user) — submitting again updates the existing review instead of creating a new one.
+- `DELETE /api/reviews/:id` — the review's own author, or the project owner (for moderation)
+
 ## Dev / build / deploy
 
 ```bash
