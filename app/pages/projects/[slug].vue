@@ -30,30 +30,44 @@ useHead(() => ({
   <div>
     <AppHeader />
 
-    <main class="page">
-      <NuxtLink to="/" class="back"><Icon name="mdi:arrow-left" /> Kembali</NuxtLink>
+    <main class="max-w-[800px] mx-auto px-6 pt-8 pb-16">
+      <NuxtLink to="/" class="inline-flex items-center gap-1 mb-6 text-sm text-text-muted hover:text-accent">
+        <Icon name="mdi:arrow-left" /> Kembali
+      </NuxtLink>
 
-      <p v-if="pending" class="state">Memuat project...</p>
-      <p v-else-if="error" class="state error">Project tidak ditemukan.</p>
+      <p v-if="pending" class="text-text-muted">Memuat project...</p>
+      <p v-else-if="error" class="text-danger">Project tidak ditemukan.</p>
 
       <template v-else-if="project">
-        <img v-if="project.imageUrl" :src="project.imageUrl" :alt="project.title" class="cover" />
+        <img v-if="project.imageUrl" :src="project.imageUrl" :alt="project.title" class="w-full aspect-video object-cover rounded-xl mb-6" />
 
-        <h1>{{ project.title }}</h1>
+        <h1 class="mt-0 mb-2 text-2xl">{{ project.title }}</h1>
         <RatingStars :rating="project.avgRating" :review-count="project.reviewCount" />
-        <p class="description">{{ project.description }}</p>
+        <p class="text-text-muted whitespace-pre-wrap my-4">{{ project.description }}</p>
 
-        <div class="links">
-          <a v-if="project.demoUrl" :href="project.demoUrl" target="_blank" rel="noopener" class="btn">
+        <div class="flex gap-3 mb-8">
+          <a
+            v-if="project.demoUrl"
+            :href="project.demoUrl"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-1.5 border border-border bg-surface px-4 py-2 rounded-md text-sm hover:border-accent hover:no-underline"
+          >
             <Icon name="mdi:open-in-new" /> Demo
           </a>
-          <a v-if="project.repoUrl" :href="project.repoUrl" target="_blank" rel="noopener" class="btn">
+          <a
+            v-if="project.repoUrl"
+            :href="project.repoUrl"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-1.5 border border-border bg-surface px-4 py-2 rounded-md text-sm hover:border-accent hover:no-underline"
+          >
             <Icon name="mdi:github" /> Repo
           </a>
         </div>
 
-        <section class="reviews">
-          <h2>Review ({{ project.reviewCount }})</h2>
+        <section class="border-t border-border pt-6">
+          <h2 class="text-lg m-0 mb-4">Review ({{ project.reviewCount }})</h2>
 
           <ReviewForm
             v-if="currentUser"
@@ -61,13 +75,13 @@ useHead(() => ({
             :existing-review="myReview"
             @submitted="refresh"
           />
-          <p v-else class="login-hint">
-            <a href="/api/auth/github"><Icon name="mdi:github" /> Login GitHub</a> atau
-            <a href="/api/auth/gitlab"><Icon name="mdi:gitlab" /> Login GitLab</a> untuk menulis review.
+          <p v-else class="text-text-muted text-sm">
+            <a href="/api/auth/github" class="inline-flex items-center gap-1"><Icon name="mdi:github" /> Login GitHub</a> atau
+            <a href="/api/auth/gitlab" class="inline-flex items-center gap-1"><Icon name="mdi:gitlab" /> Login GitLab</a> untuk menulis review.
           </p>
 
-          <p v-if="!project.reviews.length" class="state">Belum ada review.</p>
-          <ul v-else class="review-list">
+          <p v-if="!project.reviews.length" class="text-text-muted">Belum ada review.</p>
+          <ul v-else class="list-none mt-6 mb-0 p-0">
             <ReviewItem
               v-for="review in project.reviews"
               :key="review.id"
@@ -81,95 +95,3 @@ useHead(() => ({
     </main>
   </div>
 </template>
-
-<style scoped>
-.page {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem 4rem;
-}
-
-.back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  margin-bottom: 1.5rem;
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
-}
-
-.state {
-  color: var(--color-text-muted);
-}
-
-.state.error {
-  color: #f85149;
-}
-
-.cover {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: var(--radius);
-  margin-bottom: 1.5rem;
-}
-
-h1 {
-  margin: 0 0 0.5rem;
-}
-
-.description {
-  color: var(--color-text-muted);
-  white-space: pre-wrap;
-  margin: 1rem 0;
-}
-
-.links {
-  display: flex;
-  gap: 0.75rem;
-  margin-bottom: 2rem;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  font-size: 0.9rem;
-}
-
-.btn:hover {
-  border-color: var(--color-accent);
-  text-decoration: none;
-}
-
-.reviews {
-  border-top: 1px solid var(--color-border);
-  padding-top: 1.5rem;
-}
-
-.reviews h2 {
-  font-size: 1.1rem;
-  margin: 0 0 1rem;
-}
-
-.login-hint {
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
-}
-
-.login-hint a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.review-list {
-  list-style: none;
-  margin: 1.5rem 0 0;
-  padding: 0;
-}
-</style>

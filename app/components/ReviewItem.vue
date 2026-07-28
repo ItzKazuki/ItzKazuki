@@ -23,66 +23,20 @@ async function handleDelete() {
 </script>
 
 <template>
-  <li class="review">
-    <div class="header">
-      <img v-if="review.avatarUrl" :src="review.avatarUrl" :alt="review.username" class="avatar" />
-      <span class="username">{{ review.username }}</span>
+  <li class="border-b border-border last:border-b-0 py-4">
+    <div class="flex items-center gap-2">
+      <img v-if="review.avatarUrl" :src="review.avatarUrl" :alt="review.username" class="w-6 h-6 rounded-full" />
+      <span class="font-semibold text-sm">{{ review.username }}</span>
       <RatingStars :rating="review.rating" :review-count="1" hide-label />
-      <button v-if="canDelete" class="delete" :disabled="deleting" @click="handleDelete">
+      <button
+        v-if="canDelete"
+        class="inline-flex items-center gap-1 ml-auto bg-transparent border-none text-text-muted cursor-pointer text-xs hover:text-danger disabled:opacity-60"
+        :disabled="deleting"
+        @click="handleDelete"
+      >
         <Icon name="mdi:trash-can-outline" /> Hapus
       </button>
     </div>
-    <p class="comment">{{ review.comment }}</p>
+    <p class="mt-2 mb-0 text-text text-sm whitespace-pre-wrap">{{ review.comment }}</p>
   </li>
 </template>
-
-<style scoped>
-.review {
-  border-bottom: 1px solid var(--color-border);
-  padding: 1rem 0;
-}
-
-.review:last-child {
-  border-bottom: none;
-}
-
-.header {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.avatar {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-}
-
-.username {
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-
-.delete {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  margin-left: auto;
-  background: none;
-  border: none;
-  color: var(--color-text-muted);
-  cursor: pointer;
-  font-size: 0.8rem;
-}
-
-.delete:hover {
-  color: #f85149;
-}
-
-.comment {
-  margin: 0.5rem 0 0;
-  color: var(--color-text);
-  font-size: 0.9rem;
-  white-space: pre-wrap;
-}
-</style>

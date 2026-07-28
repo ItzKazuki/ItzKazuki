@@ -7,92 +7,29 @@ defineProps<{
 </script>
 
 <template>
-  <article class="card">
-    <img v-if="project.imageUrl" :src="project.imageUrl" :alt="project.title" class="thumb" />
-    <div v-else class="thumb placeholder" aria-hidden="true">
+  <article class="border border-border rounded-xl bg-surface overflow-hidden flex flex-col">
+    <img v-if="project.imageUrl" :src="project.imageUrl" :alt="project.title" class="aspect-video w-full object-cover" />
+    <div
+      v-else
+      class="aspect-video flex items-center justify-center text-3xl font-bold text-text-muted bg-gradient-to-br from-border to-surface"
+      aria-hidden="true"
+    >
       {{ project.title.slice(0, 1).toUpperCase() }}
     </div>
-    <div class="body">
-      <h3 class="title"><NuxtLink :to="`/projects/${project.slug}`">{{ project.title }}</NuxtLink></h3>
-      <p class="description">{{ project.description }}</p>
+    <div class="p-4 flex flex-col gap-2">
+      <h3 class="m-0 text-[1.05rem]">
+        <NuxtLink :to="`/projects/${project.slug}`" class="text-text hover:text-accent hover:no-underline">{{ project.title }}</NuxtLink>
+      </h3>
+      <p class="m-0 text-text-muted text-sm line-clamp-3">{{ project.description }}</p>
       <RatingStars :rating="project.avgRating" :review-count="project.reviewCount" />
-      <div class="links">
-        <a v-if="project.demoUrl" :href="project.demoUrl" target="_blank" rel="noopener">
+      <div class="flex gap-3 text-[0.85rem]">
+        <a v-if="project.demoUrl" :href="project.demoUrl" target="_blank" rel="noopener" class="inline-flex items-center gap-1">
           <Icon name="mdi:open-in-new" /> Demo
         </a>
-        <a v-if="project.repoUrl" :href="project.repoUrl" target="_blank" rel="noopener">
+        <a v-if="project.repoUrl" :href="project.repoUrl" target="_blank" rel="noopener" class="inline-flex items-center gap-1">
           <Icon name="mdi:github" /> Repo
         </a>
       </div>
     </div>
   </article>
 </template>
-
-<style scoped>
-.card {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-surface);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.thumb {
-  aspect-ratio: 16 / 9;
-  width: 100%;
-  object-fit: cover;
-}
-
-.thumb.placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  font-weight: 700;
-  color: var(--color-text-muted);
-  background: linear-gradient(135deg, var(--color-border), var(--color-surface));
-}
-
-.body {
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.title {
-  margin: 0;
-  font-size: 1.05rem;
-}
-
-.title a {
-  color: var(--color-text);
-}
-
-.title a:hover {
-  color: var(--color-accent);
-}
-
-.description {
-  margin: 0;
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.links {
-  display: flex;
-  gap: 0.75rem;
-  font-size: 0.85rem;
-}
-
-.links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-</style>
