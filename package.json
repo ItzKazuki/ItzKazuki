@@ -6,12 +6,24 @@
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "typecheck": "nuxt typecheck",
+    "preview": "wrangler dev",
+    "postinstall": "nuxt prepare",
+    "deploy": "nuxt build && wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply itzkazukilabs-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply itzkazukilabs-db --remote"
   },
   "dependencies": {
     "nuxt": "^4.5.1",
     "vue": "^3.5.40",
-    "vue-router": "^5.2.0"
+    "vue-router": "^5.2.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260727.1",
+    "@types/node": "^26.1.1",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.3.8",
+    "wrangler": "^4.114.0"
   }
 }
