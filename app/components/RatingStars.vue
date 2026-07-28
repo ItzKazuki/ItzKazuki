@@ -14,7 +14,13 @@ const filledStars = computed(() => Math.round(props.rating))
 <template>
   <span class="rating">
     <span class="stars" aria-hidden="true">
-      <span v-for="n in 5" :key="n" class="star" :class="{ filled: n <= filledStars }">★</span>
+      <Icon
+        v-for="n in 5"
+        :key="n"
+        :name="n <= filledStars ? 'mdi:star' : 'mdi:star-outline'"
+        class="star"
+        :class="{ filled: n <= filledStars }"
+      />
     </span>
     <span v-if="!hideLabel" class="label">
       {{ reviewCount > 0 ? `${rating.toFixed(1)} (${reviewCount})` : 'Belum ada review' }}
@@ -37,6 +43,7 @@ const filledStars = computed(() => Math.round(props.rating))
 
 .star {
   color: var(--color-border);
+  font-size: 1rem;
 }
 
 .star.filled {

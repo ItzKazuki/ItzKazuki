@@ -17,8 +17,12 @@ defineProps<{
       <p class="description">{{ project.description }}</p>
       <RatingStars :rating="project.avgRating" :review-count="project.reviewCount" />
       <div class="links">
-        <a v-if="project.demoUrl" :href="project.demoUrl" target="_blank" rel="noopener">Demo</a>
-        <a v-if="project.repoUrl" :href="project.repoUrl" target="_blank" rel="noopener">Repo</a>
+        <a v-if="project.demoUrl" :href="project.demoUrl" target="_blank" rel="noopener">
+          <Icon name="mdi:open-in-new" /> Demo
+        </a>
+        <a v-if="project.repoUrl" :href="project.repoUrl" target="_blank" rel="noopener">
+          <Icon name="mdi:github" /> Repo
+        </a>
       </div>
     </div>
   </article>
@@ -84,5 +88,11 @@ defineProps<{
   display: flex;
   gap: 0.75rem;
   font-size: 0.85rem;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 </style>

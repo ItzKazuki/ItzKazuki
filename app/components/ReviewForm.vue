@@ -51,7 +51,9 @@ async function submit() {
         :class="{ filled: n <= rating }"
         :aria-pressed="n === rating"
         @click="rating = n"
-      >★</button>
+      >
+        <Icon :name="n <= rating ? 'mdi:star' : 'mdi:star-outline'" />
+      </button>
     </div>
 
     <textarea v-model="comment" placeholder="Bagikan pendapatmu tentang project ini..." rows="3" required />

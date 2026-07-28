@@ -30,11 +30,14 @@ async function logout() {
           {{ data.user.username }}
           <span v-if="data.user.isOwner" class="owner-badge">owner</span>
         </span>
-        <button class="btn" :disabled="loggingOut" @click="logout">Logout</button>
+        <button class="btn" :disabled="loggingOut" @click="logout">
+          <Icon name="mdi:logout" />
+          Logout
+        </button>
       </template>
       <template v-else>
-        <a class="btn" href="/api/auth/github">Login GitHub</a>
-        <a class="btn" href="/api/auth/gitlab">Login GitLab</a>
+        <a class="btn" href="/api/auth/github"><Icon name="mdi:github" /> Login GitHub</a>
+        <a class="btn" href="/api/auth/gitlab"><Icon name="mdi:gitlab" /> Login GitLab</a>
       </template>
     </div>
   </header>
@@ -88,6 +91,9 @@ async function logout() {
 }
 
 .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   color: var(--color-text);

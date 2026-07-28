@@ -28,7 +28,9 @@ async function handleDelete() {
       <img v-if="review.avatarUrl" :src="review.avatarUrl" :alt="review.username" class="avatar" />
       <span class="username">{{ review.username }}</span>
       <RatingStars :rating="review.rating" :review-count="1" hide-label />
-      <button v-if="canDelete" class="delete" :disabled="deleting" @click="handleDelete">Hapus</button>
+      <button v-if="canDelete" class="delete" :disabled="deleting" @click="handleDelete">
+        <Icon name="mdi:trash-can-outline" /> Hapus
+      </button>
     </div>
     <p class="comment">{{ review.comment }}</p>
   </li>
@@ -62,6 +64,9 @@ async function handleDelete() {
 }
 
 .delete {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
   margin-left: auto;
   background: none;
   border: none;

@@ -31,7 +31,7 @@ useHead(() => ({
     <AppHeader />
 
     <main class="page">
-      <NuxtLink to="/" class="back">&larr; Kembali</NuxtLink>
+      <NuxtLink to="/" class="back"><Icon name="mdi:arrow-left" /> Kembali</NuxtLink>
 
       <p v-if="pending" class="state">Memuat project...</p>
       <p v-else-if="error" class="state error">Project tidak ditemukan.</p>
@@ -44,8 +44,12 @@ useHead(() => ({
         <p class="description">{{ project.description }}</p>
 
         <div class="links">
-          <a v-if="project.demoUrl" :href="project.demoUrl" target="_blank" rel="noopener" class="btn">Demo</a>
-          <a v-if="project.repoUrl" :href="project.repoUrl" target="_blank" rel="noopener" class="btn">Repo</a>
+          <a v-if="project.demoUrl" :href="project.demoUrl" target="_blank" rel="noopener" class="btn">
+            <Icon name="mdi:open-in-new" /> Demo
+          </a>
+          <a v-if="project.repoUrl" :href="project.repoUrl" target="_blank" rel="noopener" class="btn">
+            <Icon name="mdi:github" /> Repo
+          </a>
         </div>
 
         <section class="reviews">
@@ -58,8 +62,8 @@ useHead(() => ({
             @submitted="refresh"
           />
           <p v-else class="login-hint">
-            <a href="/api/auth/github">Login GitHub</a> atau
-            <a href="/api/auth/gitlab">Login GitLab</a> untuk menulis review.
+            <a href="/api/auth/github"><Icon name="mdi:github" /> Login GitHub</a> atau
+            <a href="/api/auth/gitlab"><Icon name="mdi:gitlab" /> Login GitLab</a> untuk menulis review.
           </p>
 
           <p v-if="!project.reviews.length" class="state">Belum ada review.</p>
@@ -86,7 +90,9 @@ useHead(() => ({
 }
 
 .back {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   margin-bottom: 1.5rem;
   font-size: 0.9rem;
   color: var(--color-text-muted);
@@ -125,6 +131,9 @@ h1 {
 }
 
 .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   border: 1px solid var(--color-border);
   background: var(--color-surface);
   padding: 0.5rem 1rem;
@@ -150,6 +159,12 @@ h1 {
 .login-hint {
   color: var(--color-text-muted);
   font-size: 0.9rem;
+}
+
+.login-hint a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
 }
 
 .review-list {
