@@ -4,6 +4,7 @@ export interface ProjectSummary {
   slug: string
   description: string
   imageKey: string | null
+  imageUrl: string | null
   repoUrl: string | null
   demoUrl: string | null
   avgRating: number

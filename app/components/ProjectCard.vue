@@ -8,7 +8,8 @@ defineProps<{
 
 <template>
   <article class="card">
-    <div class="thumb" aria-hidden="true">
+    <img v-if="project.imageUrl" :src="project.imageUrl" :alt="project.title" class="thumb" />
+    <div v-else class="thumb placeholder" aria-hidden="true">
       {{ project.title.slice(0, 1).toUpperCase() }}
     </div>
     <div class="body">
@@ -35,6 +36,11 @@ defineProps<{
 
 .thumb {
   aspect-ratio: 16 / 9;
+  width: 100%;
+  object-fit: cover;
+}
+
+.thumb.placeholder {
   display: flex;
   align-items: center;
   justify-content: center;

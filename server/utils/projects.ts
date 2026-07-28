@@ -104,6 +104,7 @@ export interface UpdateProjectInput {
   description?: string
   repoUrl?: string | null
   demoUrl?: string | null
+  imageKey?: string
 }
 
 export async function updateProject(event: H3Event, id: number, input: UpdateProjectInput): Promise<ProjectRow | null> {
@@ -131,6 +132,11 @@ export async function updateProject(event: H3Event, id: number, input: UpdatePro
   if (input.demoUrl !== undefined) {
     setClauses.push(`demo_url = ?${paramIndex}`)
     values.push(input.demoUrl)
+    paramIndex++
+  }
+  if (input.imageKey !== undefined) {
+    setClauses.push(`image_key = ?${paramIndex}`)
+    values.push(input.imageKey)
     paramIndex++
   }
 
@@ -170,6 +176,7 @@ export function toProjectSummary(row: ProjectWithStatsRow): ProjectSummary {
     slug: row.slug,
     description: row.description,
     imageKey: row.image_key,
+    imageUrl: row.image_key ? `/api/images/${row.image_key}` : null,
     repoUrl: row.repo_url,
     demoUrl: row.demo_url,
     avgRating: row.avg_rating,

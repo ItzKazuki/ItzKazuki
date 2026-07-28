@@ -72,6 +72,25 @@ pnpm wrangler secret put GITLAB_CLIENT_SECRET
 
 The session id is stored in an httpOnly cookie and looked up in the `SESSIONS` KV namespace; `GITHUB_OWNER_ID`/`GITLAB_OWNER_ID` (set in `wrangler.toml`) decide who is treated as the project owner.
 
+## Project endpoints
+
+- `GET /api/projects` — list all projects (public), with `avgRating`/`reviewCount`
+- `GET /api/projects/:id` — detail + reviews (public); `:id` accepts the project's `slug`
+- `POST /api/projects` — owner only. Body: `{ title, description, repoUrl?, demoUrl? }`. Slug is auto-generated from the title (collision-safe)
+- `PUT /api/projects/:id` — owner only, numeric id. Partial update of `title`/`description`/`repoUrl`/`demoUrl` (slug never changes)
+- `DELETE /api/projects/:id` — owner only, numeric id
+
+## Image upload (R2)
+
+- `POST /api/projects/:id/image` — owner only, numeric id. `multipart/form-data` with a single file field named `image`. Accepts jpg/png/webp, max 5MB. Replaces the previous image (old R2 object is deleted) and updates `image_key`.
+- `GET /api/images/:key` — streams the image back from R2 through the Worker (used as `imageUrl` in project responses), with a 1-year immutable cache header.
+
+By default images are served through the Worker above, which works with zero extra setup (including local dev via the R2 binding). For higher-traffic sites this costs a Worker request per image view — a cheaper alternative is to make the R2 bucket public via a custom domain and read `image_key` directly from that domain instead of `/api/images/:key`:
+
+1. In the Cloudflare dashboard: **R2 → itzkazukilabs-project-images → Settings → Public access**, connect a custom domain (e.g. `images.kazuki-labs.cloud`).
+2. Once connected, an object stored under key `foo.jpg` is reachable at `https://images.kazuki-labs.cloud/foo.jpg` directly from Cloudflare's CDN, bypassing the Worker entirely.
+3. If you switch to this, update `toProjectSummary` in [`server/utils/projects.ts`](server/utils/projects.ts) to build `imageUrl` from that domain instead of `/api/images/:key`, and the `/api/images/:key` route can be removed.
+
 ## Dev / build / deploy
 
 ```bash
