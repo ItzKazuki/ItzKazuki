@@ -23,20 +23,20 @@ async function handleDelete() {
 </script>
 
 <template>
-  <li class="border-2 border-border rounded-lg bg-surface shadow-brutal-sm p-4">
+  <li class="rounded-base border-2 border-border bg-secondary-background shadow-shadow p-4 font-base">
     <div class="flex items-center gap-2">
-      <img v-if="review.avatarUrl" :src="review.avatarUrl" :alt="review.username" class="w-7 h-7 rounded-full border-2 border-border" />
-      <span class="font-black text-sm">{{ review.username }}</span>
+      <img v-if="review.avatarUrl" :src="review.avatarUrl" :alt="review.username" class="w-7 h-7 rounded-base border-2 border-border" />
+      <span class="font-heading text-sm">{{ review.username }}</span>
       <RatingStars :rating="review.rating" :review-count="1" hide-label />
       <button
         v-if="canDelete"
-        class="inline-flex items-center gap-1 ml-auto bg-transparent border-none text-text-muted cursor-pointer text-xs font-bold hover:text-danger disabled:opacity-60"
+        class="inline-flex items-center gap-1 ml-auto bg-transparent border-none text-foreground/60 cursor-pointer text-xs font-heading hover:text-danger disabled:opacity-50"
         :disabled="deleting"
         @click="handleDelete"
       >
         <Icon name="mdi:trash-can-outline" /> Hapus
       </button>
     </div>
-    <p class="mt-2 mb-0 text-text text-sm whitespace-pre-wrap">{{ review.comment }}</p>
+    <p class="mt-2 mb-0 text-foreground text-sm whitespace-pre-wrap">{{ review.comment }}</p>
   </li>
 </template>

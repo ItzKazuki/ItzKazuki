@@ -12,7 +12,7 @@ const filledStars = computed(() => Math.round(props.rating))
 </script>
 
 <template>
-  <span class="inline-flex items-center gap-1.5 text-sm font-bold text-text-muted">
+  <span class="inline-flex items-center gap-1.5 text-sm font-base text-foreground/70">
     <span class="inline-flex" aria-hidden="true">
       <Icon
         v-for="n in 5"

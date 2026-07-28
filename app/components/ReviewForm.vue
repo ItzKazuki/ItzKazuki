@@ -39,8 +39,8 @@ async function submit() {
 </script>
 
 <template>
-  <form class="flex flex-col gap-3 p-4 border-2 border-border rounded-lg bg-surface shadow-brutal" @submit.prevent="submit">
-    <h4 class="m-0 text-sm font-black uppercase tracking-wide">{{ existingReview ? 'Ubah review kamu' : 'Tulis review' }}</h4>
+  <form class="flex flex-col gap-3 p-4 rounded-base border-2 border-border bg-secondary-background shadow-shadow font-base" @submit.prevent="submit">
+    <h4 class="m-0 text-sm font-heading">{{ existingReview ? 'Ubah review kamu' : 'Tulis review' }}</h4>
 
     <div class="flex gap-1" role="radiogroup" aria-label="Rating">
       <button
@@ -61,14 +61,14 @@ async function submit() {
       placeholder="Bagikan pendapatmu tentang project ini..."
       rows="3"
       required
-      class="bg-cream text-text border-2 border-border rounded-md p-2 text-sm resize-y placeholder:text-text-muted focus:outline-none focus:shadow-brutal-sm"
+      class="rounded-base border-2 border-border bg-secondary-background px-3 py-2 text-sm font-base text-foreground placeholder:text-foreground/50 resize-y focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
     />
 
-    <p v-if="error" class="text-danger text-sm font-bold m-0">{{ error }}</p>
+    <p v-if="error" class="text-danger text-sm font-heading m-0">{{ error }}</p>
 
     <button
       type="submit"
-      class="btn-brutal self-start bg-accent text-white px-4 py-2"
+      class="btn-neo self-start bg-main text-main-foreground px-4 py-2"
       :disabled="submitting"
     >
       {{ submitting ? 'Mengirim...' : existingReview ? 'Update review' : 'Kirim review' }}

@@ -1,34 +1,76 @@
 @import "tailwindcss";
 
-@theme {
-  --color-bg: #ffdd9c;
-  --color-surface: #ffffff;
-  --color-border: #000000;
-  --color-text: #1a1204;
-  --color-text-muted: #6b5030;
-  --color-accent: #fb6c00;
-  --color-star: #f9b637;
-  --color-danger: #e73f1e;
-  --color-cream: #ffdd9c;
+:root {
+  --border-radius: 5px;
+  --box-shadow-x: 4px;
+  --box-shadow-y: 4px;
+  --reverse-box-shadow-x: -4px;
+  --reverse-box-shadow-y: -4px;
 
-  --shadow-brutal-sm: 3px 3px 0 0 #000000;
-  --shadow-brutal: 5px 5px 0 0 #000000;
-  --shadow-brutal-lg: 8px 8px 0 0 #000000;
+  --heading-font-weight: 700;
+  --base-font-weight: 500;
+
+  --background: #ffdd9c;
+  --secondary-background: #ffffff;
+  --foreground: #1a1204;
+  --main-foreground: #1a1204;
+
+  --main: #fb6c00;
+  --star: #f9b637;
+  --danger: #e73f1e;
+  --border: #000000;
+  --ring: #000000;
+  --overlay: rgba(0, 0, 0, 0.8);
+
+  --shadow: var(--box-shadow-x) var(--box-shadow-y) 0px 0px var(--border);
+}
+
+@theme inline {
+  --color-main: var(--main);
+  --color-background: var(--background);
+  --color-secondary-background: var(--secondary-background);
+  --color-foreground: var(--foreground);
+  --color-main-foreground: var(--main-foreground);
+  --color-border: var(--border);
+  --color-overlay: var(--overlay);
+  --color-ring: var(--ring);
+  --color-star: var(--star);
+  --color-danger: var(--danger);
+
+  --spacing-boxShadowX: var(--box-shadow-x);
+  --spacing-boxShadowY: var(--box-shadow-y);
+  --spacing-reverseBoxShadowX: var(--reverse-box-shadow-x);
+  --spacing-reverseBoxShadowY: var(--reverse-box-shadow-y);
+
+  --radius-base: var(--border-radius);
+
+  --shadow-shadow: var(--shadow);
+
+  --font-weight-base: var(--base-font-weight);
+  --font-weight-heading: var(--heading-font-weight);
 }
 
 body {
-  @apply bg-bg text-text;
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  @apply bg-background text-foreground font-base;
+  font-family: 'DM Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
 }
 
-a {
-  @apply text-accent no-underline hover:underline;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-heading;
 }
 
-.btn-brutal {
-  @apply inline-flex items-center gap-2 border-2 border-border rounded-md font-bold shadow-brutal transition-all;
-  @apply hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-brutal-sm;
-  @apply active:translate-x-1 active:translate-y-1 active:shadow-none;
-  @apply disabled:opacity-60 disabled:pointer-events-none;
+a {
+  @apply text-main no-underline hover:underline;
+}
+
+.btn-neo {
+  @apply inline-flex items-center justify-center gap-2 rounded-base border-2 border-border font-base shadow-shadow transition-all;
+  @apply hover:translate-x-boxShadowX hover:translate-y-boxShadowY hover:shadow-none;
+  @apply disabled:opacity-50 disabled:pointer-events-none;
 }

@@ -15,8 +15,8 @@ async function logout() {
 </script>
 
 <template>
-  <header class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-surface border-b-4 border-border">
-    <NuxtLink to="/" class="font-black text-xl uppercase tracking-tight text-text hover:text-accent hover:no-underline">
+  <header class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-secondary-background border-b-4 border-border">
+    <NuxtLink to="/" class="font-heading text-xl text-foreground hover:text-main hover:no-underline">
       ItzKazukiLabs Projects
     </NuxtLink>
 
@@ -26,14 +26,14 @@ async function logout() {
           v-if="data.user.avatarUrl"
           :src="data.user.avatarUrl"
           :alt="data.user.username"
-          class="w-8 h-8 rounded-full border-2 border-border"
+          class="w-8 h-8 rounded-base border-2 border-border"
         />
-        <span class="text-sm inline-flex items-center gap-1.5 font-bold">
+        <span class="text-sm inline-flex items-center gap-1.5 font-base">
           {{ data.user.username }}
-          <span v-if="data.user.isOwner" class="text-[0.7rem] px-2 py-0.5 rounded-full bg-star border-2 border-border text-text font-black uppercase">owner</span>
+          <span v-if="data.user.isOwner" class="inline-flex items-center rounded-base border-2 border-border px-2 py-0.5 text-[0.7rem] font-heading bg-main text-main-foreground">owner</span>
         </span>
         <button
-          class="btn-brutal bg-surface text-text px-3 py-1.5 text-sm"
+          class="btn-neo bg-secondary-background text-foreground px-3 py-1.5 text-sm"
           :disabled="loggingOut"
           @click="logout"
         >
@@ -42,10 +42,10 @@ async function logout() {
         </button>
       </template>
       <template v-else>
-        <a class="btn-brutal bg-surface text-text px-3 py-1.5 text-sm" href="/api/auth/github">
+        <a class="btn-neo bg-secondary-background text-foreground px-3 py-1.5 text-sm" href="/api/auth/github">
           <Icon name="mdi:github" /> Login GitHub
         </a>
-        <a class="btn-brutal bg-surface text-text px-3 py-1.5 text-sm" href="/api/auth/gitlab">
+        <a class="btn-neo bg-secondary-background text-foreground px-3 py-1.5 text-sm" href="/api/auth/gitlab">
           <Icon name="mdi:gitlab" /> Login GitLab
         </a>
       </template>
